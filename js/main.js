@@ -1,6 +1,5 @@
 // ===== Theme Toggle =====
 const themeToggle = document.getElementById('themeToggle');
-const htmlElement = document.documentElement;
 
 function toggleTheme() {
     const currentTheme = document.body.getAttribute('data-theme');
@@ -29,9 +28,18 @@ const burgerBtn = document.getElementById('burgerBtn');
 const navList = document.querySelector('.nav__list');
 
 if (burgerBtn && navList) {
+    function setMenuOpen(open) {
+        navList.classList.toggle('active', open);
+        burgerBtn.classList.toggle('active', open);
+        burgerBtn.setAttribute('aria-expanded', String(open));
+    }
+
     burgerBtn.addEventListener('click', () => {
-        navList.classList.toggle('active');
-        burgerBtn.classList.toggle('active');
+        setMenuOpen(!navList.classList.contains('active'));
+    });
+
+    navList.querySelectorAll('.nav__link').forEach(link => {
+        link.addEventListener('click', () => setMenuOpen(false));
     });
 }
 
@@ -46,28 +54,15 @@ const dotsContainer = document.getElementById('sliderDots');
 const slidesArray = Array.from(slides);
 
 let currentIndex = 0;
-const totalSlides = slidesArray.length;
 
 // ===== Filter Functionality =====
 const filterBtns = document.querySelectorAll('.filter__btn');
 
-// Категории для каждого коктейля
-const cocktailCategories = [
-    'sour',      // Безысходность
-    'bitter',    // Саморазрушение
-    'sour',      // Детские травмы
-    'bitter',    // Кладбище самокатов
-    'sour',      // Ресентимент
-    'sweet'      // ЗППП
-];
-
-let currentFilter = 'all';
-
-// Функция фильтрации
+// Функция фильтрации (категория берётся из data-category слайда)
 function filterCocktails(filter) {
-    slidesArray.forEach((slide, index) => {
-        const category = cocktailCategories[index];
-        
+    slidesArray.forEach(slide => {
+        const category = slide.dataset.category;
+
         if (filter === 'all' || category === filter) {
             slide.style.display = '';      // показываем
         } else {
@@ -117,8 +112,7 @@ if (filterBtns.length) {
             filterBtns.forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             
-            currentFilter = btn.dataset.filter;
-            filterCocktails(currentFilter);
+            filterCocktails(btn.dataset.filter);
         });
     });
 }
@@ -270,69 +264,100 @@ function handleSwipe() {
     }
 }
 
-// Автопрокрутка
-let autoInterval = setInterval(nextSlide, 8000);
+// Слайдер есть только на странице «Заказать»
+if (slidesArray.length) {
+    // Автопрокрутка
+    let autoInterval = setInterval(nextSlide, 8000);
 
-// Останавливаем автопрокрутку при наведении
-const sliderContainer = document.querySelector('.slider');
-if (sliderContainer) {
-    sliderContainer.addEventListener('mouseenter', () => {
-        clearInterval(autoInterval);
-    });
-    sliderContainer.addEventListener('mouseleave', () => {
-        autoInterval = setInterval(nextSlide, 8000);
-    });
-    
-    // Добавляем свайп для мобилок
-    sliderContainer.addEventListener('touchstart', handleTouchStart, false);
-    sliderContainer.addEventListener('touchend', handleTouchEnd, false);
+    // Останавливаем автопрокрутку при наведении
+    const sliderContainer = document.querySelector('.slider');
+    if (sliderContainer) {
+        sliderContainer.addEventListener('mouseenter', () => {
+            clearInterval(autoInterval);
+        });
+        sliderContainer.addEventListener('mouseleave', () => {
+            autoInterval = setInterval(nextSlide, 8000);
+        });
+
+        // Добавляем свайп для мобилок
+        sliderContainer.addEventListener('touchstart', handleTouchStart, false);
+        sliderContainer.addEventListener('touchend', handleTouchEnd, false);
+    }
+
+    // Кнопки
+    if (prevBtn && nextBtn) {
+        prevBtn.addEventListener('click', prevSlide);
+        nextBtn.addEventListener('click', nextSlide);
+    }
+
+    // Запускаем создание точек
+    createDots();
 }
-
-// Кнопки
-if (prevBtn && nextBtn) {
-    prevBtn.addEventListener('click', prevSlide);
-    nextBtn.addEventListener('click', nextSlide);
-}
-
-// Запускаем создание точек
-createDots();
 
 // ===== Order Form =====
 const orderForm = document.getElementById('orderForm');
 const formSuccess = document.getElementById('formSuccess');
+const userNameInput = document.getElementById('userName');
+const userPhoneInput = document.getElementById('userPhone');
+
+// Удаляем запрещённые символы, сохраняя позицию курсора
+function filterInput(input, forbidden) {
+    if (!input) return;
+
+    input.addEventListener('input', () => {
+        const caret = input.selectionStart ?? input.value.length;
+        const beforeCaret = input.value.slice(0, caret).replace(forbidden, '');
+        input.value = input.value.replace(forbidden, '');
+        input.setSelectionRange(beforeCaret.length, beforeCaret.length);
+    });
+}
+
+// Имя: без цифр; телефон: только цифры
+filterInput(userNameInput, /\d/g);
+filterInput(userPhoneInput, /\D/g);
+
+let messageTimeout;
+
+function showFormMessage(text, isError = false) {
+    if (!formSuccess) return;
+
+    clearTimeout(messageTimeout);
+    formSuccess.textContent = text;
+    formSuccess.classList.toggle('order-form__success--error', isError);
+    formSuccess.style.display = 'block';
+}
 
 if (orderForm) {
     orderForm.addEventListener('submit', function(e) {
         e.preventDefault();
         
-        const userName = document.getElementById('userName')?.value.trim();
-        const userPhone = document.getElementById('userPhone')?.value.trim();
+        const userName = userNameInput?.value.trim();
+        const userPhone = userPhoneInput?.value.trim();
 
         if (!userName) {
-            alert('Введите имя');
+            showFormMessage('Введите имя', true);
             return;
         }
-        if (!userPhone || userPhone.length < 10) {
-            alert('Введите корректный номер телефона');
+        if (/\d/.test(userName)) {
+            showFormMessage('Имя не должно содержать цифры', true);
+            return;
+        }
+        if (!userPhone || !/^\d{10,}$/.test(userPhone)) {
+            showFormMessage('Введите корректный номер телефона (только цифры)', true);
             return;
         }
 
-        if (formSuccess) {
-            formSuccess.style.display = 'block';
-            orderForm.reset();
-            setTimeout(() => {
-                formSuccess.style.display = 'none';
-            }, 3000);
-        }
+        showFormMessage('✅ Спасибо! Мы свяжемся с тобой.');
+        orderForm.reset();
+        messageTimeout = setTimeout(() => {
+            formSuccess.style.display = 'none';
+        }, 3000);
         
         console.log('Заявка:', { name: userName, phone: userPhone });
     });
 }
 
-// ===== Scroll Animation on Load =====
-window.addEventListener('load', () => {
-    const statsItems = document.querySelectorAll('.stats__item');
-    statsItems.forEach((item, i) => {
-        item.style.setProperty('--i', i);
-    });
+// ===== Задержка анимации для карточек статистики =====
+document.querySelectorAll('.stats__item').forEach((item, i) => {
+    item.style.setProperty('--i', i);
 });

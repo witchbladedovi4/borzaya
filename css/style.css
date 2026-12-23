@@ -41,6 +41,11 @@ html {
     scroll-behavior: smooth;
 }
 
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
 body {
     background-color: var(--bg-primary);
     color: var(--text-primary);
@@ -184,6 +189,7 @@ body {
 
 /* Navigation */
 .nav {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 30px;
@@ -204,6 +210,29 @@ body {
 
 .nav__link:hover {
     color: var(--accent);
+}
+
+.nav__link.active {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+/* Ссылки-заглушки без перехода */
+.socials__link:not([href]),
+.footer__col a:not([href]) {
+    cursor: default;
+}
+
+.footer__col a:not([href]):hover {
+    color: var(--text-muted);
+}
+
+/* Заголовок отдельной страницы */
+.page-title {
+    font-size: 36px;
+    text-align: center;
+    margin-bottom: 48px;
 }
 
 /* Burger menu */
@@ -451,6 +480,12 @@ body {
     text-align: center;
 }
 
+.order-form__success--error {
+    background: rgba(255, 60, 60, 0.12);
+    border-color: #ff4d4d;
+    color: #ff6b6b;
+}
+
 /* Slider */
 .slider {
     flex: 1;
@@ -633,14 +668,7 @@ body {
 
 /* ===== Services Section ===== */
 .services {
-    padding: 60px 0;
-    margin-top: 60px;
-}
-
-.services__title {
-    font-size: 36px;
-    text-align: center;
-    margin-bottom: 12px;
+    padding: 0 0 40px;
 }
 
 .services__subtitle {
@@ -651,7 +679,7 @@ body {
 
 .services__grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 30px;
 }
 
@@ -697,19 +725,12 @@ body {
 
 /* ===== Gallery ===== */
 .gallery {
-    padding: 60px 0;
-    margin-top: 60px;
-}
-
-.gallery__title {
-    font-size: 36px;
-    text-align: center;
-    margin-bottom: 48px;
+    padding: 0 0 40px;
 }
 
 .gallery__grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 20px;
 }
 
@@ -732,12 +753,13 @@ body {
 
 /* ===== Filter ===== */
 .filter {
+    order: -1;
+    flex: 1 0 100%;
     display: flex;
     justify-content: center;
     gap: 12px;
     flex-wrap: wrap;
     margin-bottom: 30px;
-    flex-direction: column;
 }
 
 .filter__btn {
@@ -786,11 +808,12 @@ body {
         background: var(--bg-glass);
         backdrop-filter: blur(12px);
         position: absolute;
-        top: 100px;
+        top: calc(100% + 10px);
         left: 0;
         padding: 20px;
         border-radius: 20px;
         gap: 15px;
+        z-index: 100;
     }
 
     .nav__list.active {
@@ -834,9 +857,6 @@ body {
         padding: 30px 20px;
     }
 
-    .gallery__grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
 }
 
 /* Мобилки (375px) */
@@ -905,9 +925,6 @@ body {
         gap: 24px;
     }
 
-    .gallery__grid {
-        grid-template-columns: 1fr;
-    }
 }
 
 /* Desktop large */

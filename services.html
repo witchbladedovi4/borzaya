@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <title>Услуги | bar.3a9</title>
+</head>
+
+<body data-theme="dark">
+    <header class="header">
+        <div class="container">
+            <div class="header__top">
+                <a href="index.html" class="logo">
+                    <img src="image/logo.svg" alt="logo">
+                </a>
+
+                <!-- Кнопка переключения темы -->
+                <button class="theme-toggle" id="themeToggle" aria-label="Сменить тему">
+                    <span class="theme-toggle__icon">🌙</span>
+                </button>
+
+                <nav class="nav">
+                    <ul class="nav__list" id="navList">
+                        <li class="nav__item"><a href="index.html" class="nav__link">Главное</a></li>
+                        <li class="nav__item"><a href="about.html" class="nav__link">О нас</a></li>
+                        <li class="nav__item"><a href="gallery.html" class="nav__link">Галерея</a></li>
+                        <li class="nav__item"><a href="order.html" class="nav__link">Заказать</a></li>
+                        <li class="nav__item"><a href="services.html" class="nav__link active">Услуги</a></li>
+                    </ul>
+
+                    <!-- Бургер-меню для мобилок -->
+                    <button class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="navList">
+                        <span></span><span></span><span></span>
+                    </button>
+                </nav>
+
+                <div class="contacts">
+                    <a href="tel:+79994445533" class="contacts__phone">+7 999 444-55-33</a>
+                    <ul class="socials">
+                        <li class="socials__item"><a class="socials__link"><img src="image/fb.svg"
+                                    alt="Facebook"></a></li>
+                        <li class="socials__item"><a class="socials__link"><img src="image/tw.svg"
+                                    alt="Twitter"></a></li>
+                        <li class="socials__item"><a class="socials__link"><img src="image/inst.svg"
+                                    alt="Instagram"></a></li>
+                        <li class="socials__item"><a class="socials__link"><img src="image/pint.svg"
+                                    alt="Pinterest"></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <!-- Список услуг -->
+            <section class="services">
+                <h1 class="page-title">Наши услуги</h1>
+                <p class="services__subtitle">Что мы предлагаем</p>
+                <div class="services__grid">
+                    <div class="service-card">
+                        <div class="service-card__icon">🍸</div>
+                        <h3>Авторские коктейли</h3>
+                        <p>Более 30 уникальных рецептов от нашего бармена. Каждый коктейль — отдельная история.</p>
+                        <span class="service-card__price">от 450₽</span>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-card__icon">🎤</div>
+                        <h3>Караоке</h3>
+                        <p>Вечеринки до утра. Более 10 000 песен. Каждую пятницу — битва караоке.</p>
+                        <span class="service-card__price">от 1000₽/час</span>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-card__icon">🎂</div>
+                        <h3>Банкеты</h3>
+                        <p>Дни рождения, корпоративы, выпускные. Индивидуальное меню и обслуживание.</p>
+                        <span class="service-card__price">договорная</span>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-card__icon">🚚</div>
+                        <h3>Кейтеринг</h3>
+                        <p>Выездное обслуживание. Бар на вашем мероприятии. Работаем по всему городу.</p>
+                        <span class="service-card__price">от 5000₽</span>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-card__icon">🍷</div>
+                        <h3>Дегустации</h3>
+                        <p>Виски, ром, вино. Обучение и дегустации с сомелье каждую среду.</p>
+                        <span class="service-card__price">1500₽</span>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-card__icon">📸</div>
+                        <h3>Фотосессии</h3>
+                        <p>Аренда зала для фотосессий. Интерьеры под любой стиль.</p>
+                        <span class="service-card__price">от 2000₽/час</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div class="footer__col">
+                    <h4>📜 Реквизиты</h4>
+                    <p>ИП «Борзая»</p>
+                    <p>ИНН 123456789012</p>
+                    <p>ОГРНИП 123456789012345</p>
+                </div>
+                <div class="footer__col">
+                    <h4>📞 Контакты</h4>
+                    <p><a href="tel:+79994445533">+7 999 444-55-33</a></p>
+                    <p><a href="mailto:borzaya@gmail.com">borzaya@gmail.com</a></p>
+                    <p>📍 Москва, Пятницкая, 13</p>
+                </div>
+                <div class="footer__col">
+                    <h4>🌐 Мы в сети</h4>
+                    <p><a>Instagram</a></p>
+                    <p><a>Telegram</a></p>
+                    <p><a>VK</a></p>
+                </div>
+                <div class="footer__col">
+                    <h4>📄 Документы</h4>
+                    <p><a>Политика</a></p>
+                    <p><a>Соглашение</a></p>
+                    <p><a>Правила</a></p>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>© 2026 Борзая. 18+</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <title>О нас | bar.3a9</title>
+</head>
+
+<body data-theme="dark">
+    <header class="header">
+        <div class="container">
+            <div class="header__top">
+                <a href="index.html" class="logo">
+                    <img src="image/logo.svg" alt="logo">
+                </a>
+
+                <!-- Кнопка переключения темы -->
+                <button class="theme-toggle" id="themeToggle" aria-label="Сменить тему">
+                    <span class="theme-toggle__icon">🌙</span>
+                </button>
+
+                <nav class="nav">
+                    <ul class="nav__list" id="navList">
+                        <li class="nav__item"><a href="index.html" class="nav__link">Главное</a></li>
+                        <li class="nav__item"><a href="about.html" class="nav__link active">О нас</a></li>
+                        <li class="nav__item"><a href="gallery.html" class="nav__link">Галерея</a></li>
+                        <li class="nav__item"><a href="order.html" class="nav__link">Заказать</a></li>
+                        <li class="nav__item"><a href="services.html" class="nav__link">Услуги</a></li>
+                    </ul>
+
+                    <!-- Бургер-меню для мобилок -->
+                    <button class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="navList">
+                        <span></span><span></span><span></span>
+                    </button>
+                </nav>
+
+                <div class="contacts">
+                    <a href="tel:+79994445533" class="contacts__phone">+7 999 444-55-33</a>
+                    <ul class="socials">
+                        <li class="socials__item"><a class="socials__link"><img src="image/fb.svg"
+                                    alt="Facebook"></a></li>
+                        <li class="socials__item"><a class="socials__link"><img src="image/tw.svg"
+                                    alt="Twitter"></a></li>
+                        <li class="socials__item"><a class="socials__link"><img src="image/inst.svg"
+                                    alt="Instagram"></a></li>
+                        <li class="socials__item"><a class="socials__link"><img src="image/pint.svg"
+                                    alt="Pinterest"></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <h1 class="page-title">О нас</h1>
+
+            <section class="section__about">
+                <div class="stats">
+                    <div class="stats__item">
+                        <span class="stats__value">18 лет</span>
+                        <span class="stats__label">На рынке</span>
+                    </div>
+                    <div class="stats__item">
+                        <span class="stats__value">100+</span>
+                        <span class="stats__label">Поводов выпить</span>
+                    </div>
+                    <div class="stats__item">
+                        <span class="stats__value">18+</span>
+                        <span class="stats__label">Возрастное ограничение</span>
+                    </div>
+                    <div class="stats__item">
+                        <span class="stats__value">30+</span>
+                        <span class="stats__label">Авторских коктейлей</span>
+                    </div>
+                </div>
+                <div class="about">
+                    <div class="about__content">
+                        <span>Тебе не нравится</span>
+                        <span class="about__bold">мир</span>
+                        <span>в котором ты живешь?</span>
+                        <span>У нас есть огромный выбор авторских коктейлей,<br>которые помогут нарисовать</span>
+                        <span class="about__bold">другой</span>
+                    </div>
+                    <div class="about__image">
+                        <img src="image/m1000x1000.jpg" alt="party">
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div class="footer__col">
+                    <h4>📜 Реквизиты</h4>
+                    <p>ИП «Борзая»</p>
+                    <p>ИНН 123456789012</p>
+                    <p>ОГРНИП 123456789012345</p>
+                </div>
+                <div class="footer__col">
+                    <h4>📞 Контакты</h4>
+                    <p><a href="tel:+79994445533">+7 999 444-55-33</a></p>
+                    <p><a href="mailto:borzaya@gmail.com">borzaya@gmail.com</a></p>
+                    <p>📍 Москва, Пятницкая, 13</p>
+                </div>
+                <div class="footer__col">
+                    <h4>🌐 Мы в сети</h4>
+                    <p><a>Instagram</a></p>
+                    <p><a>Telegram</a></p>
+                    <p><a>VK</a></p>
+                </div>
+                <div class="footer__col">
+                    <h4>📄 Документы</h4>
+                    <p><a>Политика</a></p>
+                    <p><a>Соглашение</a></p>
+                    <p><a>Правила</a></p>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>© 2026 Борзая. 18+</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

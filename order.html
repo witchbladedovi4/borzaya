@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <title>Заказать | bar.3a9</title>
+</head>
+
+<body data-theme="dark">
+    <header class="header">
+        <div class="container">
+            <div class="header__top">
+                <a href="index.html" class="logo">
+                    <img src="image/logo.svg" alt="logo">
+                </a>
+
+                <!-- Кнопка переключения темы -->
+                <button class="theme-toggle" id="themeToggle" aria-label="Сменить тему">
+                    <span class="theme-toggle__icon">🌙</span>
+                </button>
+
+                <nav class="nav">
+                    <ul class="nav__list" id="navList">
+                        <li class="nav__item"><a href="index.html" class="nav__link">Главное</a></li>
+                        <li class="nav__item"><a href="about.html" class="nav__link">О нас</a></li>
+                        <li class="nav__item"><a href="gallery.html" class="nav__link">Галерея</a></li>
+                        <li class="nav__item"><a href="order.html" class="nav__link active">Заказать</a></li>
+                        <li class="nav__item"><a href="services.html" class="nav__link">Услуги</a></li>
+                    </ul>
+
+                    <!-- Бургер-меню для мобилок -->
+                    <button class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="navList">
+                        <span></span><span></span><span></span>
+                    </button>
+                </nav>
+
+                <div class="contacts">
+                    <a href="tel:+79994445533" class="contacts__phone">+7 999 444-55-33</a>
+                    <ul class="socials">
+                        <li class="socials__item"><a class="socials__link"><img src="image/fb.svg"
+                                    alt="Facebook"></a></li>
+                        <li class="socials__item"><a class="socials__link"><img src="image/tw.svg"
+                                    alt="Twitter"></a></li>
+                        <li class="socials__item"><a class="socials__link"><img src="image/inst.svg"
+                                    alt="Instagram"></a></li>
+                        <li class="socials__item"><a class="socials__link"><img src="image/pint.svg"
+                                    alt="Pinterest"></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <h1 class="page-title">Заказать</h1>
+
+            <section class="order-section">
+                <div class="order-form">
+                    <div class="order-form__inner">
+                        <h3 class="order-form__title">Хочешь попробовать все фазы алкогольного веселья?</h3>
+                        <p class="order-form__subtitle">Оставь заявку — подберем коктейль под настроение</p>
+                        <form id="orderForm" class="order-form__fields">
+                            <div class="form-group">
+                                <input type="text" id="userName" placeholder="Как к тебе обращаться?" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="tel" id="userPhone" inputmode="numeric" placeholder="Номер телефона" required>
+                            </div>
+                            <button type="submit" class="btn btn--secondary">Отправить заявку</button>
+                        </form>
+                        <div id="formSuccess" class="order-form__success">✅ Спасибо! Мы свяжемся с тобой.</div>
+                    </div>
+                </div>
+                <div class="filter">
+                    <button class="filter__btn active" data-filter="all">Все коктейли</button>
+                    <button class="filter__btn" data-filter="bitter">Горькие 💀</button>
+                    <button class="filter__btn" data-filter="sweet">Сладкие 🍬</button>
+                    <button class="filter__btn" data-filter="sour">Кислые 🍋</button>
+                </div>
+                <div class="slider">
+                    <div class="slider__track" id="sliderTrack">
+                        <div class="slider__slide" data-category="sour">
+                            <img src="image/coctail (1).jpg" alt="cocktail">
+                            <span class="slider__caption">Безысходность</span>
+                            <div class="slider__desc">
+                                <h4>Безысходность</h4>
+                                <p>❝Давай пить на брудершафт, пока не выблюем друг друга❞</p>
+                                <div class="slider__ingredients">Водка, ликер, лимон, сироп</div>
+                            </div>
+                        </div>
+                        <div class="slider__slide" data-category="bitter">
+                            <img src="image/coctail (2).jpg" alt="cocktail">
+                            <span class="slider__caption">Саморазрушение</span>
+                            <div class="slider__desc">
+                                <h4>Саморазрушение</h4>
+                                <p>❝Я разорвал бы тысячу лиц, поставив на жизни тысячу точек❞</p>
+                                <div class="slider__ingredients">Виски, абсент, энергетик, лед</div>
+                            </div>
+                        </div>
+                        <div class="slider__slide" data-category="sour">
+                            <img src="image/coctail (3).jpg" alt="cocktail">
+                            <span class="slider__caption">Детские травмы</span>
+                            <div class="slider__desc">
+                                <h4>Детские травмы</h4>
+                                <p>❝Их надо проработать, но я не хочу работать❞</p>
+                                <div class="slider__ingredients">Водка, ликер, лимон, сироп</div>
+                            </div>
+                        </div>
+                        <div class="slider__slide" data-category="bitter">
+                            <img src="image/coctail (4).jpg" alt="cocktail">
+                            <span class="slider__caption">Кладбище самокатов</span>
+                            <div class="slider__desc">
+                                <h4>Кладбище самокатов</h4>
+                                <p>❝Вроде не в ссоре, но оба по краям лавочки❞</p>
+                                <div class="slider__ingredients">Виски, абсент, энергетик, лед</div>
+                            </div>
+                        </div>
+                        <div class="slider__slide" data-category="sour">
+                            <img src="image/coctail5.jpg" alt="cocktail">
+                            <span class="slider__caption">Свалка мыслей</span>
+                            <div class="slider__desc">
+                                <h4>Свалка мыслей</h4>
+                                <p>❝Я не хотел пропивать свое счастье но привязавшись к нему я ослеп❞</p>
+                                <div class="slider__ingredients">Виски, абсент, энергетик, лед</div>
+                            </div>
+                        </div>
+                        <div class="slider__slide" data-category="sweet">
+                            <img src="image/coctail6.jpg" alt="cocktail">
+                            <span class="slider__caption">Witch status</span>
+                            <div class="slider__desc">
+                                <h4>Witch status</h4>
+                                <p>❝Я вроде заболел тобой❞</p>
+                                <div class="slider__ingredients">Виски, абсент, энергетик, лед</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="slider__btn slider__btn--prev" id="prevBtn">❮</button>
+                    <button class="slider__btn slider__btn--next" id="nextBtn">❯</button>
+                    <div class="slider__dots" id="sliderDots"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div class="footer__col">
+                    <h4>📜 Реквизиты</h4>
+                    <p>ИП «Борзая»</p>
+                    <p>ИНН 123456789012</p>
+                    <p>ОГРНИП 123456789012345</p>
+                </div>
+                <div class="footer__col">
+                    <h4>📞 Контакты</h4>
+                    <p><a href="tel:+79994445533">+7 999 444-55-33</a></p>
+                    <p><a href="mailto:borzaya@gmail.com">borzaya@gmail.com</a></p>
+                    <p>📍 Москва, Пятницкая, 13</p>
+                </div>
+                <div class="footer__col">
+                    <h4>🌐 Мы в сети</h4>
+                    <p><a>Instagram</a></p>
+                    <p><a>Telegram</a></p>
+                    <p><a>VK</a></p>
+                </div>
+                <div class="footer__col">
+                    <h4>📄 Документы</h4>
+                    <p><a>Политика</a></p>
+                    <p><a>Соглашение</a></p>
+                    <p><a>Правила</a></p>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>© 2026 Борзая. 18+</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
